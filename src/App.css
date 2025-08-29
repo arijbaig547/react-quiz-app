@@ -1,0 +1,209 @@
+/* app.css - modern quiz app styles (glassmorphism + subtle neumorphism accents)
+   Use with: import './app.css';
+   Font: Poppins (Google Fonts)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg-1: #0f172a; /* deep navy */
+  --bg-2: #0b2545; /* dark blue */
+  --accent-1: #7c5cff; /* violet */
+  --accent-2: #2dd4bf; /* teal */
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.08);
+  --soft-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+/* Page background: stylish gradient + abstract radial overlays */
+html,body{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.12), transparent 8%),
+              radial-gradient(800px 400px at 90% 90%, rgba(45,212,191,0.08), transparent 6%),
+              linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h2,p{
+  color: white;
+}
+
+/* central quiz card */
+/* Targeting the top-level div used in the provided React: keep selector generic but scoped */
+body > div {
+  width:100%;
+  max-width:680px;
+  border-radius:18px;
+  padding:28px 30px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--soft-shadow), 0 2px 8px rgba(124,92,255,0.08) inset;
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  transition: transform 300ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
+}
+
+body > div:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px rgba(2,6,23,0.55), 0 6px 20px rgba(124,92,255,0.06) inset;
+}
+
+/* header */
+h1{
+  font-size:1.5rem;
+  color: #ffffff;
+  font-weight:700;
+  letter-spacing:0.2px;
+  margin-bottom:8px;
+  text-shadow: 0 2px 12px rgba(2,6,23,0.6);
+}
+
+/* score badge (first paragraph) */
+/* React structure: first <p> is score */
+body > div p:first-of-type{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background: linear-gradient(90deg, #ffd86f 0%, #ff8a5b 100%);
+  color: #081225;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:600;
+  box-shadow: 0 6px 18px rgba(255,138,91,0.18);
+  margin-bottom:18px;
+}
+
+/* question paragraph */
+body > div p:nth-of-type(2){
+  margin:0 0 20px 0;
+  font-size:1.15rem;
+  color:#e8eef8;
+  font-weight:600;
+}
+
+/* options as clickable card-like buttons */
+ul{
+  list-style:none;
+  padding:0;
+  margin:0 0 22px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+/* For smaller screens stack options */
+@media (max-width:640px){
+  ul{ grid-template-columns:1fr; }
+}
+
+ul li{
+  cursor:pointer;
+  padding:14px 16px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.45), 0 1px 0 rgba(255,255,255,0.02) inset;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  user-select:none;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  font-weight:500;
+  color: #e6eef9;
+}
+
+ul li:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(2,6,23,0.5), 0 4px 14px rgba(124,92,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+}
+
+/* subtle left accent dot */
+ul li::before{
+  content: '';
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background: linear-gradient(180deg,var(--accent-1), var(--accent-2));
+  flex:0 0 10px;
+  box-shadow:0 4px 12px rgba(124,92,255,0.22);
+  margin-right:8px;
+}
+
+/* click feedback: scale down when active */
+ul li:active{ transform: scale(0.995); }
+
+/* selected styling injected by the user's inline styles uses lightgreen / salmon — add attribute selectors fallback */
+ul li[style*="lightgreen"], ul li.correct {
+  background: linear-gradient(180deg, #34d399, #10b981); /* green */
+  color: #042014;
+  border-color: rgba(16,185,129,0.15);
+  box-shadow: 0 10px 30px rgba(16,185,129,0.16);
+}
+
+ul li[style*="salmon"], ul li.incorrect {
+  background: linear-gradient(180deg, #fb7185, #ef4444); /* red */
+  color: #2a0505;
+  border-color: rgba(239,68,68,0.15);
+  box-shadow: 0 10px 30px rgba(239,68,68,0.14);
+}
+
+/* make options feel like buttons: focus & keyboard accessible */
+ul li:focus{
+  outline: none;
+  box-shadow: 0 10px 34px rgba(2,6,23,0.55), 0 0 0 4px rgba(124,92,255,0.12);
+}
+
+/* Next Button style: gradient, rounded, hover scale/glow */
+/* The user's Next button is a plain <button> element */
+button{
+  appearance:none;
+  -webkit-appearance:none;
+  border: none;
+  cursor: pointer;
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  font-weight:700;
+  letter-spacing:0.2px;
+  font-size:1rem;
+  color:#071428;
+  background: linear-gradient(90deg, #7c5cff 0%, #2dd4bf 100%);
+  box-shadow: 0 10px 32px rgba(124,92,255,0.18), 0 2px 6px rgba(2,6,23,0.35);
+  transition: transform 180ms ease, box-shadow 220ms ease, filter 200ms;
+}
+
+button:hover{
+  transform: translateY(-3px) scale(1.02);
+  filter:brightness(1.03);
+  box-shadow: 0 18px 48px rgba(124,92,255,0.22), 0 6px 18px rgba(2,6,23,0.4);
+}
+
+button:active{ transform: translateY(-1px) scale(0.995); }
+
+/* small helper: center actions on small screens */
+@media (max-width:480px){
+  body > div{ padding:18px; }
+  h1{ font-size:1.2rem; }
+  body > div p:nth-of-type(2){ font-size:1rem; }
+  ul{ gap:10px; }
+  button{ width:100%; }
+}
+
+/* accessibility: readable contrast helpers */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+}
+#resetBtn{
+  margin: 15px;
+}
+/* end of app.css */
